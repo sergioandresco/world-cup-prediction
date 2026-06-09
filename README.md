@@ -1,75 +1,120 @@
-# React + TypeScript + Vite
+# 🏆 World Cup 2026 Prediction
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![World-Cup-2026-Prediction-Banner](public/banner.png)
 
-Currently, two official plugins are available:
+> **Interactive prediction bracket for the 2026 FIFA World Cup**, featuring all 12 official groups, the complete knockout stage, and PDF export.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite)](https://vite.dev/)
 
-## React Compiler
+---
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## 🌐 Website
 
-Note: This will impact Vite dev & build performances.
+👉 [https://world-cup-prediction.vercel.app/](https://world-cup-prediction.vercel.app/)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🎯 What can you do here?
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**World Cup 2026 Prediction** is a web app where you can build your **complete prediction bracket** for the 2026 World Cup, following the official FIFA structure.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- 📋 Select the **1st, 2nd, and 3rd** place team for each of the 12 groups
+- 🥉 Choose the **8 best third-place teams** that advance to the knockout stage
+- ⚔️ Complete the **elimination bracket** round by round: Round of 32, Round of 16, Quarterfinals, Semifinals, and Final
+- 🏆 Crown your **World Cup Champion**
+- 📄 **Export your full prediction as a PDF**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## ❓ What problem does it solve?
+
+- ❌ No structured place to lay out your predictions
+- ❌ Informal brackets on paper or screenshot threads
+- ✅ Interactive digital bracket following the official FIFA 2026 format
+- ✅ Exportable PDF to share with friends
+
+---
+
+## 📝 Description
+
+The app follows the official **FIFA World Cup 2026** bracket structure (48 teams, 12 groups, knockout phase starting from the Round of 32). It includes the real match pairings (`M73`–`M104`), all 8 best-third slots with their official labels (`3ABCDF`, `3CDFGH`, etc.), and a PDF export with clean tables for every round.
+
+---
+
+## 🗺️ App Flow
+
+```
+Groups (A–L)  →  Best Thirds  →  Round of 32  →  R16  →  QF  →  SF  →  Final  →  Champion  →  PDF
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Each step has a **Continue** button that activates automatically once you complete the current selection — no need to navigate tabs manually.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🧩 Tech Stack
+
+**Frontend:**
+- React 19
+- TypeScript
+- Vite 8
+- CSS (custom properties, glassmorphism)
+- Space Grotesk (typography)
+
+**Libraries:**
+- `jsPDF` — PDF generation
+- `html2canvas` — additional export support
+
+---
+
+## 🚀 Run the project locally
+
+```bash
+# Clone the repository
+git clone https://github.com/sergioandresco/world-cup-prediction.git
+cd world-cup-prediction
+
+# Install dependencies
+pnpm install
+
+# Start the development server
+pnpm dev
 ```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+├── components/
+│   ├── GroupCard.tsx           # Group card with 1st / 2nd / 3rd selector
+│   ├── GroupStage.tsx          # All 12 groups view
+│   ├── BestThirdsSelector.tsx  # Best 8 third-place teams selector
+│   ├── MatchCard.tsx           # Individual match card
+│   ├── KnockoutStage.tsx       # Full elimination bracket
+│   └── Footer.tsx              # Footer with GitHub link
+├── data/
+│   └── groups.ts               # 48 official teams across 12 groups
+├── utils/
+│   ├── bracket.ts              # Official FIFA 2026 bracket logic
+│   └── exportPdf.ts            # PDF generation with per-round tables
+├── types.ts
+└── App.tsx
+```
+
+---
+
+## 👤 Author 🇨🇴
+
+- [**Sergio**](https://github.com/sergioandresco) – Frontend Developer
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more information.

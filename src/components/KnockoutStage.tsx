@@ -24,7 +24,6 @@ interface Props {
   onExport: () => void;
 }
 
-// Official FIFA match IDs for each round
 const R32_IDS = ['M74','M77','M73','M75','M83','M84','M81','M82','M76','M78','M79','M80','M86','M88','M85','M87'];
 const R16_IDS = ['M89','M90','M93','M94','M91','M92','M95','M96'];
 const QF_IDS  = ['M97','M98','M99','M100'];
@@ -37,18 +36,26 @@ interface RoundSectionProps {
   matches: [string | null, string | null][];
   winners: (string | null)[];
   onPick: (i: number, team: string) => void;
+  isFeatured?: boolean;
 }
 
-function RoundSection({ title, subtitle, matchIds, matches, winners, onPick }: RoundSectionProps) {
+function RoundSection({ title, subtitle, matchIds, matches, winners, onPick, isFeatured }: RoundSectionProps) {
   const done = winners.filter(Boolean).length;
   return (
-    <div className="round-section">
-      <div className="section-header">
-        <h3>{title}</h3>
-        <span className="progress-badge">{done} / {matches.length}</span>
+    <div className={[
+      'mb-10 p-5 rounded-[10px] border',
+      isFeatured
+        ? 'bg-[rgba(46,10,110,0.45)] border-accent/40 shadow-glow-lg'
+        : 'glass border-subtle',
+    ].join(' ')}>
+      <div className="flex items-center justify-between gap-3 mb-1 flex-wrap">
+        <h3 className="text-lg font-bold text-white">{title}</h3>
+        <span className="bg-accent/18 border border-subtle text-accent-light text-xs font-bold px-3 py-1 rounded-full">
+          {done} / {matches.length}
+        </span>
       </div>
-      <p className="section-hint">{subtitle}</p>
-      <div className="matches-grid">
+      <p className="text-sm text-white/55 mb-4">{subtitle}</p>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
         {matches.map(([a, b], i) => (
           <MatchCard
             key={matchIds[i]}
@@ -72,7 +79,7 @@ export default function KnockoutStage(props: Props) {
   const [finalistA, finalistB] = getFinalMatch(props.sfWinners);
 
   return (
-    <div className="section">
+    <div>
       <RoundSection
         title="Round of 32"
         subtitle="Click a team to advance them. Both teams must be set to pick a winner."
@@ -107,12 +114,12 @@ export default function KnockoutStage(props: Props) {
       />
 
       {/* Final */}
-      <div className="round-section final-section">
-        <div className="section-header">
-          <h3>🏆 Final — M104</h3>
+      <div className="mb-10 p-5 rounded-[10px] border bg-[rgba(46,10,110,0.5)] border-accent/50 shadow-glow-lg">
+        <div className="flex items-center justify-between gap-3 mb-1 flex-wrap">
+          <h3 className="text-lg font-bold text-white">🏆 Final — M104</h3>
         </div>
-        <p className="section-hint">Pick your World Cup 2026 Champion!</p>
-        <div className="matches-grid">
+        <p className="text-sm text-white/55 mb-4">Pick your World Cup 2026 Champion!</p>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 max-w-lg">
           <MatchCard
             matchId="M104"
             teamA={finalistA}
@@ -121,12 +128,18 @@ export default function KnockoutStage(props: Props) {
             onSelectWinner={props.onFinal}
           />
         </div>
+
+        {/* Champion banner */}
         {props.champion && (
-          <div className="champion-banner">
-            <div className="champion-banner__title">
-              🏆 <strong>{props.champion}</strong> is your World Cup 2026 Champion!
-            </div>
-            <button className="champion-export-btn" onClick={props.onExport}>
+          <div className="mt-6 p-6 rounded-[10px] bg-champion border border-accent/50 shadow-glow-lg text-center animate-shine">
+            <p className="text-2xl font-extrabold text-white mb-1">
+              🏆 <span className="text-accent-light">{props.champion}</span>
+            </p>
+            <p className="text-sm text-white/60 mb-5">is your World Cup 2026 Champion!</p>
+            <button
+              onClick={props.onExport}
+              className="inline-flex items-center gap-2 bg-accent hover:bg-accent-light text-white font-bold px-6 py-3 rounded-[10px] shadow-glow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_28px_rgba(124,58,237,0.5)] active:translate-y-0 cursor-pointer"
+            >
               📄 Download my prediction as PDF
             </button>
           </div>
